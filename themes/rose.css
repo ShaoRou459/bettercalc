@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Rose Gold Theme - Sophisticated Rose Inspired
+   Elegant rose tones with professional aesthetics and warm feel
+   ========================================================================== */
+
+:root {
+  /* Windows 11 Color Palette - Sophisticated Rose Override */
+  --color-neutral-0: #fef9fa;
+  --color-neutral-10: #fdf2f4;
+  --color-neutral-20: #fce4ec;
+  --color-neutral-30: #f8bbd9;
+  --color-neutral-40: #f48fb1;
+  --color-neutral-50: #f06292;
+  --color-neutral-60: #ec407a;
+  --color-neutral-70: #e91e63;
+  --color-neutral-80: #d81b60;
+  --color-neutral-90: #c2185b;
+  --color-neutral-100: #ad1457;
+  
+  /* Accent Colors - Elegant Rose */
+  --color-accent: #e91e63;
+  --color-accent-hover: #d81b60;
+  --color-accent-active: #c2185b;
+  --color-accent-light: #fce4ec;
+  
+  /* Primary Colors - Professional Rose */
+  --color-primary: #d81b60;
+  --color-primary-hover: #c2185b;
+  --color-primary-active: #ad1457;
+  
+  /* Background System - Light Rose */
+  --bg-primary: #fef9fa;
+  --bg-secondary: #fdf2f4;
+  --bg-surface: #ffffff;
+  --bg-overlay: rgba(0, 0, 0, 0.4);
+  
+  /* Status Colors */
+  --color-success: #4caf50;
+  --color-warning: #ff9800;
+  --color-error: #f44336;
+  --color-info: #2196f3;
+}

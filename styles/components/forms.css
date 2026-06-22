@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Forms Styles
+   ========================================================================== */
+
+.add-constant-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.add-constant-form input {
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--surface-color);
+  color: var(--text-color);
+}
+
+.add-constant-form button {
+  align-self: flex-start;
+}
+
+/* Custom Constants List */
+.custom-constant-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.custom-constant-item span {
+  color: var(--text-color);
+  font-family: var(--font-mono, monospace);
+}
+
+.delete-constant-btn {
+  padding: 0.25rem 0.5rem;
+  background: var(--error-color, #dc3545);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.delete-constant-btn:hover {
+  background: var(--error-color-dark, #c82333);
+}
+
+#custom-constants-list:empty::before {
+  content: "No custom constants added yet. Use the form below to add your own constants.";
+  display: block;
+  padding: 1rem;
+  text-align: center;
+  color: var(--text-color-secondary, #666);
+  font-style: italic;
+  background: var(--surface-color);
+  border: 1px dashed var(--border-color);
+  border-radius: 6px;
+}

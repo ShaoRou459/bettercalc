@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
+
+.toast-notification {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  max-width: 320px;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 120, 212, 0.1);
+  z-index: 2000;
+  transform: translateX(100%);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  backdrop-filter: blur(12px);
+}
+
+.toast--visible {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  animation: toast-bounce-in 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.toast--error {
+  border-color: var(--error-color);
+  background: var(--error-background);
+}
+
+.toast__icon {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  color: var(--success-color);
+}
+
+.toast--error .toast__icon {
+  color: var(--error-color);
+}
+
+.toast__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast__name,
+.toast__message {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-color);
+  display: block;
+}
+
+.toast__value {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-color-secondary);
+  display: block;
+  margin-top: 0.125rem;
+}
+
+/* Toast bounce animation */
+@keyframes toast-bounce-in {
+  0% {
+    transform: translateX(100%) scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-8px) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .toast-notification {
+    left: 1rem;
+    right: 1rem;
+    max-width: none;
+    top: 4rem; /* Account for title bar */
+  }
+}
+
+@media (max-width: 480px) {
+  .toast-notification {
+    top: 3rem;
+    padding: 0.875rem;
+    border-radius: 10px;
+  }
+}

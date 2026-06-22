@@ -1,0 +1,313 @@
+/* ==========================================================================
+   Animation System
+   Clean, performant animations for the calculator
+   ========================================================================== */
+
+/* Toast Notifications */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: var(--bg-surface);
+  color: var(--color-neutral-90);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  box-shadow: var(--shadow-lg);
+  z-index: 2000;
+  opacity: 0;
+  transition: all var(--duration-normal) var(--ease-out);
+  border: 1px solid var(--color-neutral-40);
+  backdrop-filter: blur(10px);
+}
+
+.toast--show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  animation: toast-bounce var(--duration-slow) var(--ease-out);
+}
+
+.toast--success {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.toast--error {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+/* Theme Transition */
+.theme-switching {
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-switching::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 0%, var(--bg-primary) 70%);
+  opacity: 0;
+  animation: theme-ripple 0.6s var(--ease-out);
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Sidebar Slide Animations */
+.sidebar--sliding-in {
+  animation: sidebar-slide-in 0.3s var(--ease-out);
+}
+
+.sidebar--sliding-out {
+  animation: sidebar-slide-out 0.3s var(--ease-out);
+}
+
+/* Keyframes */
+@keyframes toast-bounce {
+  0% {
+    transform: translateX(-50%) translateY(-100px) scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-50%) translateY(5px) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes theme-ripple {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@keyframes sidebar-slide-in {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes sidebar-slide-out {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Loading Animations */
+@keyframes button-loading {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(0.98);
+    box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.btn--loading {
+  animation: button-loading 1.2s ease-in-out infinite;
+  pointer-events: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: loading-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes loading-shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Expression Syntax Highlighting */
+.expression-number {
+  color: var(--color-neutral-90);
+}
+
+.expression-operator {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.expression-parenthesis {
+  color: var(--color-neutral-80);
+  font-weight: var(--font-weight-semibold);
+}
+
+.expression-match {
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: 2px 4px;
+  margin: 0 1px;
+  animation: match-highlight 0.3s var(--ease-out);
+}
+
+@keyframes match-highlight {
+  0% {
+    background: var(--color-accent);
+    color: white;
+    transform: scale(1.1);
+  }
+  100% {
+    background: var(--color-accent-light);
+    color: var(--color-accent);
+    transform: scale(1);
+  }
+}
+
+/* Focus ring animation */
+@keyframes focus-ring {
+  0% {
+    box-shadow: 0 0 0 0 var(--color-accent);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(0, 120, 212, 0.2);
+    transform: scale(1.01);
+  }
+  100% {
+    box-shadow: 0 0 0 3px var(--color-accent-light);
+    transform: scale(1);
+  }
+}
+
+*:focus-visible {
+  animation: focus-ring 0.3s var(--ease-out);
+}
+
+/* Backdrop animations for floating sidebar */
+@keyframes backdrop-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes backdrop-fade-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Scientific Mode Button Animations */
+@keyframes scientific-button-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(-10px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes scientific-button-pop-out {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  40% {
+    opacity: 0.7;
+    transform: scale(0.95) translateY(-5px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8) translateY(-10px);
+  }
+}
+
+/* Scientific Mode Group Box Animation */
+@keyframes scientific-group-expand {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+    border-color: transparent;
+    background: transparent;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    border-color: var(--color-accent-light);
+    background: var(--color-accent-light);
+  }
+}
+
+@keyframes scientific-group-collapse {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    border-color: var(--color-accent-light);
+    background: var(--color-accent-light);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.95);
+    border-color: transparent;
+    background: transparent;
+  }
+}
+
+/* Animation classes for JavaScript control */
+.scientific-button--pop-in {
+  animation: scientific-button-pop-in 0.4s var(--ease-out);
+}
+
+.scientific-button--pop-out {
+  animation: scientific-button-pop-out 0.3s var(--ease-out);
+}
+
+.scientific-group--expand {
+  animation: scientific-group-expand 0.3s var(--ease-out);
+}
+
+.scientific-group--collapse {
+  animation: scientific-group-collapse 0.3s var(--ease-out);
+}

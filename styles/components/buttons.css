@@ -1,0 +1,451 @@
+/* ==========================================================================
+   Calculator Buttons Component
+   ========================================================================== */
+
+.keypad {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-4) * 0.6667);
+  flex: 1;
+  /* Ensure keypad can expand to fill available space */
+  min-height: 0;
+}
+
+/* Keypad Layout Containers */
+.keypad__layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex: 1;
+  /* Ensure layout container can expand */
+  min-height: 0;
+}
+
+.keypad__layout--standard {
+  /* Standard layout is shown by default */
+  animation: layout-fade-in var(--duration-fast) var(--ease-out);
+}
+
+.keypad__layout--scientific {
+  /* Scientific layout has more function rows */
+  gap: calc(var(--space-3) * 0.6667);
+  animation: layout-fade-in var(--duration-fast) var(--ease-out);
+}
+
+.keypad__functions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(var(--space-3) * 0.6667);
+  /* Make function row flexible to scale proportionally with the main grid */
+  flex: 0.2; /* Take up ~20% as much vertical space as the main grid */
+  min-height: calc(var(--button-size-sm) * 1.2);
+  max-height: calc(var(--button-size) * 1.8); /* Prevent buttons from becoming too large */
+}
+
+.keypad__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: calc(var(--space-3) * 0.6667);
+  flex: 1;
+  /* Allow grid to scale dynamically with available space */
+}
+
+/* Smaller grid size for scientific mode */
+.keypad__layout--scientific .keypad__grid {
+  gap: calc(var(--space-3) * 0.5);
+}
+
+.keypad__layout--scientific .keypad__functions {
+  grid-template-columns: repeat(6, 1fr);
+  gap: calc(var(--space-2) * 0.75); /* Smaller gap to utilize space better */
+  /* In scientific mode, give functions a bit more space since there are more rows */
+  flex: 0.15; /* Each function row takes ~15% as much space as the main grid */
+  min-height: calc(var(--button-size-xs) * 1.1);
+  max-height: calc(var(--button-size-sm) * 1.4);
+}
+
+.keypad__layout--scientific .keypad__grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Smaller button size for scientific mode */
+.keypad__layout--scientific .keypad__grid .btn {
+  min-height: var(--button-size-sm) !important;
+  font-size: clamp(var(--font-size-xs), 2vw, var(--font-size-sm)) !important;
+  padding: calc(var(--space-1) * 0.75) !important;
+}
+
+.keypad__layout--scientific .keypad__functions .btn {
+  /* Remove fixed height, let buttons scale with container */
+  height: 100%;
+  font-size: clamp(var(--font-size-xs), 1.5vw, var(--font-size-sm)) !important; /* Slightly larger text since buttons will be wider now */
+  padding: calc(var(--space-1) * 0.15) !important; /* Normal padding since buttons have more space */
+}
+
+/* Reduce button width by 1/3 for scientific mode (adjust padding) */
+.keypad__layout--scientific .keypad__grid .btn {
+  padding: calc(var(--space-1) * 0.33) !important;
+}
+
+.keypad__layout--scientific .keypad__functions .btn {
+  padding: calc(var(--space-1) * 0.15) !important;
+}
+
+/* Button Base */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Remove fixed min-height to allow dynamic scaling */
+  border-radius: var(--radius-lg);
+  font-size: clamp(var(--font-size-sm), 2.5vw, var(--font-size-base));
+  font-weight: var(--font-weight-medium);
+  transition: all var(--duration-fast) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  background: var(--bg-surface);
+  color: var(--color-neutral-90);
+  border: 1px solid var(--color-neutral-40);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:hover {
+  background: var(--color-neutral-20);
+  border-color: var(--color-neutral-50);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(0, 120, 212, 0.1);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Button Variants */
+.btn--number {
+  background: var(--bg-surface);
+  font-weight: var(--font-weight-semibold);
+}
+
+.btn--operator {
+  background: var(--color-accent);
+  color: white;
+  border-color: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.btn--operator:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.btn--operator:active {
+  background: var(--color-accent-active);
+}
+
+.btn--equals {
+  background: var(--color-accent);
+  color: white;
+  border-color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+}
+
+.btn--equals:hover {
+  background: var(--color-accent-hover);
+  box-shadow: var(--shadow-md), 0 0 20px rgba(0, 120, 212, 0.4), 0 0 0 2px rgba(0, 120, 212, 0.2);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn--function {
+  background: var(--color-neutral-20);
+  color: var(--color-neutral-80);
+}
+
+.btn--clear {
+  background: var(--color-error);
+  color: white;
+  border-color: var(--color-error);
+}
+
+.btn--clear:hover {
+  background: #b71c1c;
+  box-shadow: var(--shadow-md), 0 0 20px rgba(209, 52, 56, 0.3);
+}
+
+.btn--function {
+  background: var(--color-primary);
+  color: white;
+  font-size: clamp(var(--font-size-xs), 2vw, var(--font-size-sm));
+  /* Remove fixed min-height, let button scale with container */
+  height: 100%; /* Fill the available height in the grid cell */
+  font-weight: var(--font-weight-semibold);
+}
+
+.btn--shift {
+  background: var(--color-neutral-60);
+  color: white;
+  border: 1px solid var(--color-neutral-70);
+}
+
+.btn--shift:hover {
+  background: var(--color-neutral-70);
+  border-color: var(--color-neutral-80);
+}
+
+.btn--shift-active {
+  background: var(--color-accent);
+  color: white;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 10px rgba(0, 120, 212, 0.5);
+}
+
+.btn--shift-active:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+/* Display control shift button */
+.display__control-btn--shift {
+  background: var(--color-neutral-60);
+}
+
+.display__control-btn--shift:hover {
+  background: var(--color-neutral-70);
+}
+
+.display__control-btn--shift.display__control-btn--active {
+  background: var(--color-accent);
+  color: white;
+}
+
+.display__control-btn--shift.display__control-btn--active:hover {
+  background: var(--color-accent-hover);
+}
+
+.btn--function:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(16, 110, 190, 0.2);
+}
+
+.btn--function:active {
+  background: var(--color-primary-active);
+  transform: translateY(0) scale(0.98);
+}
+
+.btn--zero {
+  grid-column: span 1;
+}
+
+/* Press Animation */
+.btn--pressed {
+  animation: button-press var(--duration-fast) var(--ease-out);
+}
+
+.btn--operator.btn--pressed,
+.btn--equals.btn--pressed {
+  animation: button-press-accent var(--duration-fast) var(--ease-out);
+}
+
+/* Ripple Effect */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width var(--duration-normal) var(--ease-out), 
+              height var(--duration-normal) var(--ease-out);
+  opacity: 0;
+}
+
+.btn:active::before {
+  width: 100px;
+  height: 100px;
+  opacity: 1;
+  transition: width var(--duration-fast) var(--ease-out), 
+              height var(--duration-fast) var(--ease-out),
+              opacity 0s;
+}
+
+/* Animations */
+@keyframes button-press {
+  0% { transform: scale(1) translateY(0); }
+  50% { transform: scale(0.95) translateY(1px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes button-press-accent {
+  0% { 
+    transform: scale(1) translateY(0);
+    filter: brightness(1);
+  }
+  50% { 
+    transform: scale(0.96) translateY(1px);
+    filter: brightness(1.1);
+  }
+  100% { 
+    transform: scale(1) translateY(0);
+    filter: brightness(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .keypad {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+  
+  .keypad__grid {
+    gap: var(--space-2);
+  }
+  
+  .btn {
+    min-height: 48px;
+    font-size: clamp(var(--font-size-xs), 2vw, var(--font-size-sm));
+  }
+  
+  .btn--function {
+    height: 100%;
+    font-size: clamp(var(--font-size-xs), 1.5vw, var(--font-size-sm));
+  }
+  
+  .keypad__functions {
+    flex: 0.2;
+    min-height: 36px;
+    max-height: 60px;
+  }
+}
+
+/* Height constraints - responsive button sizing */
+@media (max-height: 600px) {
+  .btn {
+    min-height: var(--button-size-sm);
+    font-size: clamp(var(--font-size-xs), 2vw, var(--font-size-sm));
+  }
+  
+  .btn--function {
+    /* Keep flexible scaling but adjust the container proportions */
+    height: 100%;
+    font-size: clamp(var(--font-size-xs), 1.5vw, var(--font-size-sm));
+  }
+  
+  .keypad__functions {
+    flex: 0.15; /* Slightly smaller proportion on smaller screens */
+    min-height: calc(var(--button-size-xs) * 1.1);
+    max-height: calc(var(--button-size-sm) * 1.5);
+  }
+}
+
+@media (max-height: 500px) {
+  .btn {
+    min-height: var(--button-size-xs);
+    font-size: clamp(var(--font-size-xs), 1.8vw, var(--font-size-sm));
+  }
+  
+  .btn--function {
+    height: 100%;
+    font-size: clamp(var(--font-size-xs), 1.4vw, var(--font-size-sm));
+  }
+  
+  .keypad__functions {
+    flex: 0.12; /* Even smaller proportion on very small screens */
+    min-height: calc(var(--button-size-xs) * 0.9);
+    max-height: calc(var(--button-size-sm) * 1.2);
+  }
+}
+
+@media (max-height: 400px) {
+  .btn {
+    min-height: calc(var(--button-size-xs) * 0.875);
+    font-size: clamp(var(--font-size-xs), 1.5vw, var(--font-size-base));
+    padding: var(--space-1);
+  }
+  
+  .btn--function {
+    height: 100%;
+    font-size: clamp(var(--font-size-xs), 1.2vw, var(--font-size-sm));
+  }
+  
+  .keypad__functions {
+    flex: 0.1; /* Minimal proportion on extremely small screens */
+    min-height: calc(var(--button-size-xs) * 0.8);
+    max-height: var(--button-size-sm);
+  }
+}
+
+/* Button text transition animations */
+.btn[data-shift-value] {
+  position: relative;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+/* Shift mode transition animation for text - subtle like button press */
+.btn--text-changing {
+  animation: button-text-change var(--duration-fast) var(--ease-out);
+}
+
+/* Shift button glow animation when active - more subtle */
+.display__control-btn--shift.display__control-btn--active {
+  background: var(--color-accent);
+  color: white;
+  animation: shift-activate 0.2s ease-out;
+  box-shadow: 0 0 10px rgba(0, 120, 212, 0.4);
+}
+
+.display__control-btn--shift.display__control-btn--active:hover {
+  background: var(--color-accent-hover);
+}
+
+/* Layout Transition Animation */
+@keyframes layout-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle button text change animation - inspired by button-press */
+@keyframes button-text-change {
+  0% { 
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+  50% { 
+    transform: scale(0.97) translateY(1px);
+    opacity: 0.7;
+  }
+  100% { 
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Subtle shift button activation - inspired by button-press-accent */
+@keyframes shift-activate {
+  0% {
+    transform: scale(1) translateY(0);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.02) translateY(-1px);
+    filter: brightness(1.1);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    filter: brightness(1);
+  }
+}

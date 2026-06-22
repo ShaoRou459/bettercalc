@@ -1,0 +1,48 @@
+/* ==========================================================================
+   BetterCalc - Modern Windows 11 Calculator
+   Clean, modular CSS architecture with optimized animations
+   ========================================================================== */
+
+/* Import all CSS modules in the correct order */
+@import './variables.css';
+@import './base.css';
+@import './layout.css';
+@import './components/display.css';
+@import './components/buttons.css';
+@import './components/history.css';
+@import './components/modal.css';
+@import './components/settings.css';
+@import './components/constants.css';
+@import './animations.css';
+
+/* Print styles */
+@media print {
+  .app {
+    grid-template-columns: 1fr !important;
+    height: auto;
+  }
+  
+  .sidebar,
+  .modal-overlay {
+    display: none !important;
+  }
+  
+  .btn {
+    box-shadow: none !important;
+    border: 1px solid var(--color-neutral-60) !important;
+  }
+}
+
+/* High contrast support */
+@media (prefers-contrast: high) {
+  .btn {
+    border-width: 2px;
+  }
+  
+  .btn--operator,
+  .btn--equals {
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-0);
+    border-color: var(--color-neutral-100);
+  }
+}

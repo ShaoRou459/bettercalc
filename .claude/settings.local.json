@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm start)",
+      "Bash(del styles.css new-styles.css)",
+      "Bash(rm:*)",
+      "Bash(mkdir -p styles/components)",
+      "Bash(mkdir -p js/modules)",
+      "Bash(mkdir backup)",
+      "Bash(cp main.css renderer.js backup/)",
+      "Bash(node:*)",
+      "Bash(del test-backend.js test-evaluation.js)",
+      "Bash(sed:*)"
+    ],
+    "deny": []
+  }
+}

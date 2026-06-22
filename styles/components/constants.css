@@ -1,0 +1,393 @@
+/* ==========================================================================
+   Constants Bank Styles
+   ========================================================================== */
+
+.constants-sidebar {
+  position: fixed;
+  top: 32px;
+  left: -360px;
+  width: 360px;
+  height: calc(100vh - 32px);
+  background: var(--surface-color);
+  border-right: 1px solid var(--border-color);
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+  z-index: 1000;
+  transform: translateX(0);
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.constants-sidebar--visible {
+  transform: translateX(360px);
+  opacity: 1;
+  visibility: visible;
+}
+
+.constants {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.constants__header {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--background-color);
+}
+
+.constants__title {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.constants__search-container {
+  position: relative;
+}
+
+.constants__search {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--surface-color);
+  color: var(--text-color);
+  font-size: 0.875rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.constants__search:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(16, 110, 190, 0.2);
+}
+
+.constants__content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.constants__categories {
+  display: flex;
+  gap: 4px;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.constants__categories::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.constants__category {
+  flex-shrink: 0;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--surface-color);
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.constants__category:hover {
+  background: var(--hover-color);
+  border-color: var(--primary-color);
+}
+
+.constants__category--active {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.constants__list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-color) var(--surface-color);
+}
+
+.constants__list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.constants__list::-webkit-scrollbar-track {
+  background: var(--surface-color);
+  border-radius: 5px;
+}
+
+.constants__list::-webkit-scrollbar-thumb {
+  background-color: var(--primary-color);
+  border-radius: 5px;
+  border: 2px solid var(--surface-color);
+  box-shadow: inset 0 0 0 1px rgba(16, 110, 190, 0.3);
+}
+
+.constants__list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary-color-dark);
+  box-shadow: inset 0 0 0 1px rgba(16, 110, 190, 0.5), 0 0 4px rgba(16, 110, 190, 0.2);
+}
+
+.constants__item {
+  position: relative;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.constants__item:hover {
+  background: var(--hover-color);
+  border-color: var(--primary-color);
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(16, 110, 190, 0.2);
+}
+
+.constants__item--inserted {
+  background: var(--success-color);
+  border-color: var(--success-color);
+  transform: scale(1.02);
+}
+
+.constants__item-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.375rem;
+}
+
+.constants__symbol {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  min-width: 2rem;
+}
+
+.constants__name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.constants__value {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-color-secondary);
+  margin-bottom: 0.25rem;
+  word-break: break-all;
+}
+
+.constants__description {
+  font-size: 0.75rem;
+  color: var(--text-color-tertiary);
+  line-height: 1.3;
+}
+
+.constants__insert-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: none;
+  border-radius: 4px;
+  background: var(--primary-color);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.2s ease;
+}
+
+.constants__item:hover .constants__insert-btn {
+  opacity: 1;
+}
+
+.constants__insert-btn:hover {
+  background: var(--primary-color-dark);
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Scientific Mode Styles
+   ========================================================================== */
+
+.scientific-sidebar {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 400px;
+  height: 100vh;
+  background: var(--surface-color);
+  border-left: 1px solid var(--border-color);
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+  z-index: 1000;
+  transform: translateX(0);
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.scientific-sidebar--visible {
+  transform: translateX(-400px);
+  opacity: 1;
+  visibility: visible;
+}
+
+.scientific {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.scientific__header {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--background-color);
+}
+
+.scientific__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.scientific__content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.scientific__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.scientific__group {
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.scientific__group-title {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-color);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.scientific__buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.btn--scientific {
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--surface-color);
+  color: var(--text-color);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn--scientific:hover {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.btn--scientific:active,
+.btn--scientific.btn--pressed {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   Control Button Updates
+   ========================================================================== */
+
+.display__control-btn--active {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.display__control-btn--active:hover {
+  background: var(--primary-color-dark);
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .constants-sidebar,
+  .scientific-sidebar {
+    width: 100vw;
+    left: 0;
+    right: 0;
+  }
+  
+  .constants-sidebar--visible {
+    transform: translateX(0);
+  }
+  
+  .scientific-sidebar {
+    right: 0;
+  }
+  
+  .scientific-sidebar--visible {
+    transform: translateX(0);
+  }
+  
+  .scientific__buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+}
+
+@media (max-width: 480px) {
+  .constants__categories {
+    gap: 2px;
+  }
+  
+  .constants__category {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.6875rem;
+  }
+  
+  .scientific__buttons {
+    grid-template-columns: 1fr;
+  }
+}

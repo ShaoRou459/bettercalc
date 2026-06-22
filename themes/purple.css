@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Purple Theme - Dark Elegant Purple
+   Sophisticated dark purple with excellent readability and luxurious feel
+   ========================================================================== */
+
+:root {
+  /* Windows 11 Color Palette - Dark Purple Override */
+  --color-neutral-0: #1a0d1f;
+  --color-neutral-10: #2a1a2e;
+  --color-neutral-20: #3d263d;
+  --color-neutral-30: #4a2e4a;
+  --color-neutral-40: #5a3d5a;
+  --color-neutral-50: #6b4d6b;
+  --color-neutral-60: #ab47bc;
+  --color-neutral-70: #ba68c8;
+  --color-neutral-80: #ce93d8;
+  --color-neutral-90: #e1bee7;
+  --color-neutral-100: #f3e5f5;
+  
+  /* Accent Colors - Purple Accent */
+  --color-accent: #ab47bc;
+  --color-accent-hover: #ba68c8;
+  --color-accent-active: #9c27b0;
+  --color-accent-light: #3d263d;
+  
+  /* Primary Colors - Purple Primary */
+  --color-primary: #9c27b0;
+  --color-primary-hover: #ab47bc;
+  --color-primary-active: #ba68c8;
+  
+  /* Background System - Dark Purple */
+  --bg-primary: #1a0d1f;
+  --bg-secondary: #2a1a2e;
+  --bg-surface: #3d263d;
+  --bg-overlay: rgba(0, 0, 0, 0.6);
+  
+  /* Status Colors */
+  --color-success: #66bb6a;
+  --color-warning: #ffb74d;
+  --color-error: #ef5350;
+  --color-info: #42a5f5;
+}

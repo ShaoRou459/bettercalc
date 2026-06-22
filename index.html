@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'">
+    <title>BetterCalc</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components/titlebar.css">
+    <link rel="stylesheet" href="styles/components/toast.css">
+    <link rel="stylesheet" href="styles/components/forms.css">
+    <link id="theme-link" rel="stylesheet" href="themes/light.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Custom Title Bar -->
+        <div class="title-bar">
+            <div class="title-bar__content">
+                <div class="title-bar__title">BetterCalc</div>
+            </div>
+            <div class="title-bar__controls">
+                <button class="title-bar__button title-bar__button--minimize" aria-label="Minimize">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                        <rect x="2" y="5.5" width="8" height="1"/>
+                    </svg>
+                </button>
+                <button class="title-bar__button title-bar__button--maximize" aria-label="Maximize">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                        <rect x="2" y="2" width="8" height="8" stroke="currentColor" stroke-width="1" fill="none"/>
+                    </svg>
+                </button>
+                <button class="title-bar__button title-bar__button--close" aria-label="Close">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+                        <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Calculator Main Area -->
+        <main class="calculator">
+            <!-- Display Section -->
+            <section class="display">
+                <div class="display__container">
+                    <div class="display__controls">
+                        <button class="display__control-btn" data-action="toggle-constants" aria-label="Toggle Constants Bank" title="Constants">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5 8 5.961 14.154 3.5 8.186 1.113zM15 4.239l-6.5 2.6v7.922l6.5-2.6V4.239zM7.5 14.762V6.838L1 4.239v7.923l6.5 2.6zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.629 13.09a1 1 0 0 1-.629-.928V3.5a.5.5 0 0 1 .314-.464L7.443.184z"/>
+                            </svg>
+                        </button>
+
+                        <!-- Scientific Mode Group -->
+                        <div class="display__scientific-group" id="scientific-group">
+                            <button class="display__control-btn" data-action="toggle-scientific" aria-label="Toggle Scientific Mode" title="Scientific">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm6.5 4.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3a.5.5 0 0 1 1 0z"/>
+                                </svg>
+                            </button>
+                            
+                            <button class="display__control-btn display__control-btn--shift display__control-btn--scientific" data-action="toggle-shift" aria-label="Toggle Shift Mode" title="Shift" style="display: none;">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M7.247 4.86l-4.796 5.481c-.566.647-.106 1.659.753 1.659h9.592a1 1 0 0 0 .753-1.659l-4.796-5.48a1 1 0 0 0-1.506 0z"/>
+                                </svg>
+                            </button>
+                            
+                            <button class="display__control-btn display__control-btn--angle display__control-btn--scientific" data-action="toggle-angle" title="Toggle Angle Mode (A)" style="display: none;">
+                                RAD
+                            </button>
+                        </div>
+                        
+                        <button class="display__control-btn" data-action="settings" aria-label="Settings" title="Settings">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM5.5 8a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0z"/>
+                                <path d="M8 1c.552 0 1 .448 1 1s-.448 1-1 1-1-.448-1-1 .448-1 1-1zm4.771 1.074c.276 0 .5.224.5.5a.5.5 0 0 1-.5.5c-.276 0-.5-.224-.5-.5s.224-.5.5-.5zM13 8c0 .276-.224.5-.5.5h-1a.5.5 0 0 1 0-1h1c.276 0 .5.224.5.5zm-1.229 5.426c.276 0 .5.224.5.5a.5.5 0 0 1-.5.5c-.276 0-.5-.224-.5-.5s.224-.5.5-.5zM8 15c-.276 0-.5-.224-.5-.5v-1a.5.5 0 0 1 1 0v1c0 .276-.224.5-.5.5zm-4.771-1.574c-.276 0-.5-.224-.5-.5a.5.5 0 0 1 .5-.5c.276 0 .5.224.5.5s-.224.5-.5.5zM1 8c0-.276.224-.5.5-.5h1a.5.5 0 0 1 0 1h-1c-.276 0-.5-.224-.5-.5zm1.229-5.426c-.276 0-.5-.224-.5-.5a.5.5 0 0 1 .5-.5c.276 0 .5.224.5.5s-.224.5-.5.5z"/>
+                            </svg>
+                        </button>
+                        
+                        <button class="display__control-btn" data-action="toggle-history" aria-label="Toggle History" title="History">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                                <path d="M8 4a.5.5 0 0 0-1 0v3.5H4.5a.5.5 0 0 0 0 1H8a.5.5 0 0 0 .5-.5V4z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="display__content">
+                        <div class="display__expression" aria-label="Expression"></div>
+                        <div class="display__result" aria-label="Result">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calculator Keypad -->
+            <section class="keypad">
+                <!-- Standard Keypad (Default) -->
+                <div class="keypad__layout keypad__layout--standard">
+                    <!-- Quick Functions Row -->
+                    <div class="keypad__functions">
+                        <button class="btn btn--function" data-value="sqrt" data-type="function" title="Square Root">√</button>
+                        <button class="btn btn--function" data-value="square" data-type="function" title="Square">x²</button>
+                        <button class="btn btn--function" data-value="reciprocal" data-type="function" title="Reciprocal">1/x</button>
+                        <button class="btn btn--function" data-value="rational" data-type="function" title="Toggle Rational Format">a√b</button>
+                    </div>
+
+                    <!-- Main Keypad Grid -->
+                    <div class="keypad__grid">
+                        <!-- Row 1 -->
+                        <button class="btn btn--function" data-value="(" data-type="number" title="Open Parenthesis">(</button>
+                        <button class="btn btn--function" data-value=")" data-type="number" title="Close Parenthesis">)</button>
+                        <button class="btn btn--clear" data-value="C" data-type="clear" title="Clear Entry">C</button>
+                        <button class="btn btn--clear" data-value="AC" data-type="clear" title="Clear All">AC</button>
+
+                        <!-- Row 2 -->
+                        <button class="btn btn--number" data-value="7" data-type="number">7</button>
+                        <button class="btn btn--number" data-value="8" data-type="number">8</button>
+                        <button class="btn btn--number" data-value="9" data-type="number">9</button>
+                        <button class="btn btn--operator" data-value="/" data-type="operator" title="Divide">÷</button>
+
+                        <!-- Row 3 -->
+                        <button class="btn btn--number" data-value="4" data-type="number">4</button>
+                        <button class="btn btn--number" data-value="5" data-type="number">5</button>
+                        <button class="btn btn--number" data-value="6" data-type="number">6</button>
+                        <button class="btn btn--operator" data-value="*" data-type="operator" title="Multiply">×</button>
+
+                        <!-- Row 4 -->
+                        <button class="btn btn--number" data-value="1" data-type="number">1</button>
+                        <button class="btn btn--number" data-value="2" data-type="number">2</button>
+                        <button class="btn btn--number" data-value="3" data-type="number">3</button>
+                        <button class="btn btn--operator" data-value="-" data-type="operator" title="Subtract">−</button>
+
+                        <!-- Row 5 -->
+                        <button class="btn btn--number btn--zero" data-value="0" data-type="number">0</button>
+                        <button class="btn btn--number" data-value="." data-type="number">.</button>
+                        <button class="btn btn--equals" data-value="=" data-type="equals" title="Equals">=</button>
+                        <button class="btn btn--operator" data-value="+" data-type="operator" title="Add">+</button>
+                    </div>
+                </div>
+
+                <!-- Scientific Keypad (Hidden by default) -->
+                                <div class="keypad__layout keypad__layout--scientific" style="display: none;">
+                                    <!-- Scientific Functions Row 1 - Trig & Logs -->
+                                    <div class="keypad__functions">
+                                        <button class="btn btn--function" data-value="sin" data-type="function" title="Sine" data-shift-value="asin">sin</button>
+                                        <button class="btn btn--function" data-value="cos" data-type="function" title="Cosine" data-shift-value="acos">cos</button>
+                                        <button class="btn btn--function" data-value="tan" data-type="function" title="Tangent" data-shift-value="atan">tan</button>
+                                        <button class="btn btn--function" data-value="ln" data-type="function" title="Natural Log" data-shift-value="exp">ln</button>
+                                        <button class="btn btn--function" data-value="10^x" data-type="function" title="10 to the power x" data-shift-value="logx">10ˣ</button>
+                                        <button class="btn btn--function" data-value="pow" data-type="function" title="Power" data-shift-value="nthroot">xʸ</button>
+                                    </div>
+                
+                                    <!-- Scientific Functions Row 2 - Powers, Constants & Advanced -->
+                                    <div class="keypad__functions">
+                                        <button class="btn btn--function" data-value="sqrt" data-type="function" title="Square Root" data-shift-value="mod">√</button>
+                                        <button class="btn btn--function" data-value="reciprocal" data-type="function" title="Reciprocal" data-shift-value="abs">1/x</button>
+                                        <button class="btn btn--function" data-value="factorial" data-type="function" title="Factorial" data-shift-value="percent">!</button>
+                                        <button class="btn btn--function" data-value="pi" data-type="function" title="Pi" data-shift-value="e">π</button>
+                                        <button class="btn btn--function" data-value="e" data-type="function" title="Euler's Number" data-shift-value="rand">ℯ</button>
+                                        <button class="btn btn--function" data-value="rational" data-type="function" title="Toggle Rational Format">a/b</button>
+                                    </div>
+
+                    <!-- Number and Basic Operations Grid -->
+                                        <div class="keypad__grid">
+                                            <!-- Row 1 -->
+                                            <button class="btn btn--function" data-value="(" data-type="number" title="Open Parenthesis">(</button>
+                                            <button class="btn btn--function" data-value=")" data-type="number" title="Close Parenthesis">)</button>
+                                            <button class="btn btn--clear" data-value="C" data-type="clear" title="Clear Entry">C</button>
+                                            <button class="btn btn--clear" data-value="AC" data-type="clear" title="Clear All">AC</button>
+                    
+                                            <!-- Row 2 -->
+                                            <button class="btn btn--number" data-value="7" data-type="number">7</button>
+                                            <button class="btn btn--number" data-value="8" data-type="number">8</button>
+                                            <button class="btn btn--number" data-value="9" data-type="number">9</button>
+                                            <button class="btn btn--operator" data-value="/" data-type="operator" title="Divide">÷</button>
+                    
+                                            <!-- Row 3 -->
+                                            <button class="btn btn--number" data-value="4" data-type="number">4</button>
+                                            <button class="btn btn--number" data-value="5" data-type="number">5</button>
+                                            <button class="btn btn--number" data-value="6" data-type="number">6</button>
+                                            <button class="btn btn--operator" data-value="*" data-type="operator" title="Multiply">×</button>
+                    
+                                            <!-- Row 4 -->
+                                            <button class="btn btn--number" data-value="1" data-type="number">1</button>
+                                            <button class="btn btn--number" data-value="2" data-type="number">2</button>
+                                            <button class="btn btn--number" data-value="3" data-type="number">3</button>
+                                            <button class="btn btn--operator" data-value="-" data-type="operator" title="Subtract">−</button>
+                    
+                                            <!-- Row 5 -->
+                                            <button class="btn btn--number btn--zero" data-value="0" data-type="number">0</button>
+                                            <button class="btn btn--number" data-value="." data-type="number">.</button>
+                                            <button class="btn btn--equals" data-value="=" data-type="equals" title="Equals">=</button>
+                                            <button class="btn btn--operator" data-value="+" data-type="operator" title="Add">+</button>
+                                        </div>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- Constants Bank Sidebar -->
+        <aside class="constants-sidebar">
+            <div class="constants">
+                <div class="constants__header">
+                    <h3 class="constants__title">Constants Bank</h3>
+                    <div class="constants__search-container">
+                        <input type="text" class="constants__search" placeholder="Search constants..." aria-label="Search constants">
+                    </div>
+                </div>
+                
+                <div class="constants__content">
+                    <div class="constants__categories">
+                        <button class="constants__category constants__category--active" data-category="all">All</button>
+                        <button class="constants__category" data-category="basic">Basic</button>
+                        <button class="constants__category" data-category="physics">Physics</button>
+                        <button class="constants__category" data-category="math">Math</button>
+                        <button class="constants__category" data-category="computer">Computer</button>
+                        <button class="constants__category" data-category="custom">Custom</button>
+                    </div>
+                    
+                    <div class="constants__list">
+                        <!-- Constants will be dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- History Sidebar -->
+        <aside class="sidebar">
+            <div class="history">
+                <div class="history__header">
+                    <div class="history__search-container">
+                        <input type="text" class="history__search" placeholder="Search history..." aria-label="Search history">
+                    </div>
+                    <button class="history__clear-btn" title="Clear History">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                            <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                        </svg>
+                        Clear
+                    </button>
+                </div>
+                
+                <div class="history__content">
+                    <div class="history__list">
+                        <!-- History items will be dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Settings Page -->
+    <div class="settings-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+        <div class="settings-page">
+            <!-- Settings Header -->
+            <div class="settings-header">
+                <button class="settings-back" aria-label="Close settings">
+                    <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                        <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+                    </svg>
+                </button>
+                <h1 id="settings-title" class="settings-title">Settings</h1>
+                <div class="settings-header-spacer"></div>
+            </div>
+
+            <!-- Settings Content -->
+            <div class="settings-content">
+                <!-- Settings Sidebar -->
+                <nav class="settings-nav">
+                    <button class="settings-nav__item settings-nav__item--active" data-tab="appearance">
+                        <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+                        </svg>
+                        <span>Appearance</span>
+                    </button>
+                    
+                    <button class="settings-nav__item" data-tab="window">
+                        <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z"/>
+                        </svg>
+                        <span>Window</span>
+                    </button>
+                    
+                    <button class="settings-nav__item" data-tab="calculator">
+                        <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h8zM4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H4z"/>
+                            <path d="M4 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-2zm0 4a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-4z"/>
+                        </svg>
+                        <span>Calculator</span>
+                    </button>
+                    
+                    <button class="settings-nav__item" data-tab="about">
+                        <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="m8.93 6.588-2.29.287-.522.063.522.063 2.29.287L8.93 9.51c-.091.216-.207.393-.349.518-.175.152-.33.165-.475.15-.16-.016-.319-.094-.475-.23-.16-.149-.285-.355-.375-.619l-.258-.158c.088.296.232.542.428.713.194.17.407.267.618.31.211.044.411.006.578-.106.178-.121.337-.3.451-.604l.211-.507c.067-.164.11-.302.13-.417.022-.12.019-.244-.003-.35-.027-.117-.076-.229-.138-.332l-.138-.243zM8 0C3.584 0 0 3.584 0 8s3.584 8 8 8 8-3.584 8-8-3.584-8-8-8zm-.5 4.5a.5.5 0 0 1 1 0v3a.5.5 0 0 1-1 0v-3zm0 5.5a.5.5 0 0 1 1 0v.5a.5.5 0 0 1-1 0V10z"/>
+                        </svg>
+                        <span>About</span>
+                    </button>
+                </nav>
+
+                <!-- Settings Main Content -->
+                <main class="settings-main">
+                    <!-- Appearance Tab -->
+                    <div class="settings-tab settings-tab--active" data-tab-content="appearance">
+                        <div class="settings-tab__header">
+                            <h2 class="settings-tab__title">Appearance & Personalization</h2>
+                            <p class="settings-tab__description">Customize the look and feel of your calculator</p>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h3 class="settings-group__title">Theme</h3>
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <label class="setting-label" for="theme-select">Color mode</label>
+                                    <p class="setting-description">Choose your preferred theme</p>
+                                </div>
+                                <select id="theme-select" class="setting-control setting-select">
+                                    <option value="system">Use system setting</option>
+                                    <option value="light">Light</option>
+                                    <option value="dark">Dark</option>
+                                    <option value="ocean">Ocean Blue</option>
+                                    <option value="forest">Forest Green</option>
+                                    <option value="sunset">Sunset Orange</option>
+                                    <option value="purple">Purple Haze</option>
+                                    <option value="rose">Rose Gold</option>
+                                    <option value="kilo">Kilo's Blend ⚡</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Removed custom theme settings -->
+                    </div>
+
+                    <!-- Window Tab -->
+                    <div class="settings-tab" data-tab-content="window">
+                        <div class="settings-tab__header">
+                            <h2 class="settings-tab__title">Window Settings</h2>
+                            <p class="settings-tab__description">Control window behavior and positioning</p>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h3 class="settings-group__title">Window Behavior</h3>
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <label class="setting-label" for="always-on-top">Always on top</label>
+                                    <p class="setting-description">Keep calculator window above other applications</p>
+                                </div>
+                                <label class="setting-toggle">
+                                    <input type="checkbox" id="always-on-top" class="setting-toggle__input">
+                                    <span class="setting-toggle__slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <label class="setting-label" for="minimize-to-tray">Minimize to system tray</label>
+                                    <p class="setting-description">Hide window in system tray when minimized</p>
+                                </div>
+                                <label class="setting-toggle">
+                                    <input type="checkbox" id="minimize-to-tray" class="setting-toggle__input">
+                                    <span class="setting-toggle__slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <label class="setting-label" for="start-with-windows">Start with Windows</label>
+                                    <p class="setting-description">Launch calculator automatically when Windows starts</p>
+                                </div>
+                                <label class="setting-toggle">
+                                    <input type="checkbox" id="start-with-windows" class="setting-toggle__input">
+                                    <span class="setting-toggle__slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h3 class="settings-group__title">Window Size</h3>
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <label class="setting-label" for="window-size">Default window size</label>
+                                    <p class="setting-description">Choose the default size when opening the calculator</p>
+                                </div>
+                                <select id="window-size" class="setting-control setting-select">
+                                    <option value="compact">Compact (400x600)</option>
+                                    <option value="standard" selected>Standard (480x720)</option>
+                                    <option value="large">Large (560x840)</option>
+                                    <option value="remember">Remember last size</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculator Tab -->
+                    <div class="settings-tab" data-tab-content="calculator">
+                        <div class="settings-tab__header">
+                            <h2 class="settings-tab__title">Calculator Settings</h2>
+                            <p class="settings-tab__description">Configure calculation behavior and history</p>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h3 class="settings-group__title">Display & Format</h3>
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <label class="setting-label" for="decimal-places">Decimal places</label>
+                                    <p class="setting-description">Number of decimal places to display</p>
+                                </div>
+                                <select id="decimal-places" class="setting-control setting-select">
+                                    <option value="auto" selected>Auto</option>
+                                    <option value="2">2 places</option>
+                                    <option value="4">4 places</option>
+                                    <option value="6">6 places</option>
+                                    <option value="8">8 places</option>
+                                </select>
+                            </div>
+                            
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <label class="setting-label" for="thousand-separator">Thousand separator</label>
+                                    <p class="setting-description">Use commas to separate thousands</p>
+                                </div>
+                                <label class="setting-toggle">
+                                    <input type="checkbox" id="thousand-separator" class="setting-toggle__input" checked>
+                                    <span class="setting-toggle__slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <label class="setting-label" for="scientific-notation">Scientific notation</label>
+                                    <p class="setting-description">Automatically use scientific notation for large numbers</p>
+                                </div>
+                                <label class="setting-toggle">
+                                    <input type="checkbox" id="scientific-notation" class="setting-toggle__input">
+                                    <span class="setting-toggle__slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h3 class="settings-group__title">History</h3>
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <label class="setting-label" for="max-history">Maximum history items</label>
+                                    <p class="setting-description">Number of calculations to remember</p>
+                                </div>
+                                <select id="max-history" class="setting-control setting-select">
+                                    <option value="50">50 items</option>
+                                    <option value="100" selected>100 items</option>
+                                    <option value="200">200 items</option>
+                                    <option value="500">500 items</option>
+                                </select>
+                            </div>
+                            
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <label class="setting-label" for="auto-save-history">Auto-save history</label>
+                                    <p class="setting-description">Automatically save calculation history</p>
+                                </div>
+                                <label class="setting-toggle">
+                                    <input type="checkbox" id="auto-save-history" class="setting-toggle__input" checked>
+                                    <span class="setting-toggle__slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h3 class="settings-group__title">Keyboard & Input</h3>
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <label class="setting-label" for="keyboard-shortcuts">Enable keyboard shortcuts</label>
+                                    <p class="setting-description">Use keyboard for calculator operations</p>
+                                </div>
+                                <label class="setting-toggle">
+                                    <input type="checkbox" id="keyboard-shortcuts" class="setting-toggle__input" checked>
+                                    <span class="setting-toggle__slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <label class="setting-label" for="sound-effects">Sound effects</label>
+                                    <p class="setting-description">Play sounds for button clicks and operations</p>
+                                </div>
+                                <label class="setting-toggle">
+                                    <input type="checkbox" id="sound-effects" class="setting-toggle__input">
+                                    <span class="setting-toggle__slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3 class="settings-group__title">Custom Constants</h3>
+                            <div id="custom-constants-list"></div>
+                            <form id="add-constant-form" class="add-constant-form">
+                                <input type="text" id="custom-constant-name" placeholder="Name (e.g., My Constant)" required>
+                                <input type="text" id="custom-constant-symbol" placeholder="Symbol (e.g., mc)" required>
+                                <input type="text" id="custom-constant-value" placeholder="Value (e.g., 1.234)" required>
+                                <select id="custom-constant-category">
+                                    <option value="custom">Custom</option>
+                                    <option value="basic">Basic</option>
+                                    <option value="physics">Physics</option>
+                                    <option value="math">Math</option>
+                                    <option value="computer">Computer</option>
+                                </select>
+                                <button type="submit" class="setting-button">Add Constant</button>
+                            </form>
+                        </div>
+                        
+                    </div>
+
+                    <!-- About Tab -->
+                    <div class="settings-tab" data-tab-content="about">
+                        <div class="settings-tab__header">
+                            <h2 class="settings-tab__title">About BetterCalc</h2>
+                            <p class="settings-tab__description">Version information and credits</p>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <div class="about-section">
+                                <div class="about-icon">
+                                    <svg width="64" height="64" viewBox="0 0 16 16" fill="currentColor">
+                                        <path d="M12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h8zM4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H4z"/>
+                                        <path d="M4 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-2zm0 4a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-4z"/>
+                                    </svg>
+                                </div>
+                                <h3>BetterCalc</h3>
+                                <p class="about-version">Version 1.2.0 - Enhanced Edition</p>
+                                <p class="about-description">A modern, feature-rich calculator built with Windows 11 Fluent Design principles. Combining powerful functionality with an intuitive interface for everyday calculations and advanced mathematical operations.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h3 class="settings-group__title">Key Features</h3>
+                            <ul class="feature-list">
+                                <li>🧮 Standard & Scientific calculator modes</li>
+                                <li>📊 Constants bank with physics, math, and custom constants</li>
+                                <li>🕒 Smart calculation history with search functionality</li>
+                                <li>🎨 Multiple themes including custom color schemes</li>
+                                <li>📋 One-click copy for calculations and results</li>
+                                <li>⚡ Full keyboard support with shortcuts</li>
+                                <li>🔧 Extensive customization options</li>
+                                <li>💾 Auto-save preferences and history</li>
+                                <li>🪟 Windows integration with system tray support</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h3 class="settings-group__title">Technical Information</h3>
+                            <div class="tech-info">
+                                <div class="tech-item">
+                                    <span class="tech-label">Built with:</span>
+                                    <span class="tech-value">Electron, HTML5, CSS3, JavaScript ES6+</span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-label">Design System:</span>
+                                    <span class="tech-value">Windows 11 Fluent Design</span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-label">Platform:</span>
+                                    <span class="tech-value">Windows 10/11, macOS, Linux</span>
+                                </div>
+                                <div class="tech-item">
+                                    <span class="tech-label">License:</span>
+                                    <span class="tech-value">MIT License</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h3 class="settings-group__title">Keyboard Shortcuts</h3>
+                            <div class="shortcuts-grid">
+                                <div class="shortcut-item">
+                                    <kbd>Ctrl + H</kbd>
+                                    <span>Toggle History</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Ctrl + ,</kbd>
+                                    <span>Open Settings</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Ctrl + C</kbd>
+                                    <span>Copy Result</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Ctrl + Shift + C</kbd>
+                                    <span>Copy Expression</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>F9</kbd>
+                                    <span>Toggle Scientific Mode</span>
+                                </div>
+                                <div class="shortcut-item">
+                                    <kbd>Escape</kbd>
+                                    <span>Clear Entry</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/modules/titlebar.js"></script>
+    <script type="module" src="js/modules/toast.js"></script>
+</body>
+</html>

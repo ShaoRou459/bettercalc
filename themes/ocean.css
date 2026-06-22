@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Ocean Blue Theme - Subtle Ocean Inspired
+   Soft blues with professional aesthetics and good readability
+   ========================================================================== */
+
+:root {
+  /* Windows 11 Color Palette - Subtle Ocean Override */
+  --color-neutral-0: #f8fbff;
+  --color-neutral-10: #f1f8ff;
+  --color-neutral-20: #e3f2fd;
+  --color-neutral-30: #bbdefb;
+  --color-neutral-40: #90caf9;
+  --color-neutral-50: #64b5f6;
+  --color-neutral-60: #42a5f5;
+  --color-neutral-70: #2196f3;
+  --color-neutral-80: #1976d2;
+  --color-neutral-90: #1565c0;
+  --color-neutral-100: #0d47a1;
+  
+  /* Accent Colors - Soft Ocean Blue */
+  --color-accent: #2196f3;
+  --color-accent-hover: #1976d2;
+  --color-accent-active: #1565c0;
+  --color-accent-light: #e3f2fd;
+  
+  /* Primary Colors - Professional Blue */
+  --color-primary: #1976d2;
+  --color-primary-hover: #1565c0;
+  --color-primary-active: #0d47a1;
+  
+  /* Background System - Light Ocean */
+  --bg-primary: #f8fbff;
+  --bg-secondary: #f1f8ff;
+  --bg-surface: #ffffff;
+  --bg-overlay: rgba(0, 0, 0, 0.4);
+  
+  /* Status Colors */
+  --color-success: #4caf50;
+  --color-warning: #ff9800;
+  --color-error: #f44336;
+  --color-info: #2196f3;
+}

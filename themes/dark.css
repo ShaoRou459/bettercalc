@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Dark Theme - Windows 11 Fluent Design
+   Enhanced for modern Windows 11 calculator aesthetics
+   ========================================================================== */
+
+:root {
+  /* Core Colors - Windows 11 Dark Mode */
+  --color-background: #1e1e1e; /* True Windows 11 dark background */
+  --color-overlay: rgba(0, 0, 0, 0.6); /* Modal overlay */
+
+  /* Surface Colors - Mica Material System */
+  --color-surface-primary: #2c2c2c; /* Primary surfaces (cards, panels) */
+  --color-surface-secondary: #242424; /* Input fields, display area */
+  --color-surface-hover: rgba(255, 255, 255, 0.06); /* Hover state overlay */
+  --color-surface-pressed: rgba(255, 255, 255, 0.04); /* Pressed state overlay */
+
+  /* Text Colors - Windows 11 Typography */
+  --color-text-primary: #ffffff; /* Primary text - high contrast */
+  --color-text-secondary: #b3b3b3; /* Secondary text - medium contrast */
+  --color-text-tertiary: #8a8a8a; /* Disabled/placeholder text */
+
+  /* Border Colors - Subtle Windows 11 borders */
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.12);
+
+  /* Button Colors - Calculator specific */
+  --color-button-default: #323232; /* Number buttons */
+  --color-button-text: #ffffff;
+  --color-button-operator: #404040; /* Operator buttons (+, -, ×, ÷) */
+  --color-button-operator-text: #ffffff;
+  --color-button-function: #2a2a2a; /* Function buttons (AC, C, M+, etc.) */
+  --color-button-function-text: #ffffff;
+
+  /* Accent Colors - Windows 11 System Accent */
+  --color-accent-primary: #60cdff; /* Windows 11 dark mode accent */
+  --color-accent-text: #000000; /* High contrast on accent */
+  --color-accent-hover: #4cc2ff;
+  --color-accent-pressed: #3db8ff;
+
+  /* Scrollbar - Windows 11 style */
+  --color-scroll-thumb: rgba(255, 255, 255, 0.15);
+  --color-scroll-track: transparent;
+
+  /* Status Colors */
+  --color-success: #4caf50;
+  --color-warning: #ff9800;
+  --color-error: #f44336;
+  --color-info: #2196f3;
+}

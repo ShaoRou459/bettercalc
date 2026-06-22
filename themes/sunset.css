@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Sunset Orange Theme - Warm Professional Inspired
+   Soft warm tones with excellent readability and professional feel
+   ========================================================================== */
+
+:root {
+  /* Windows 11 Color Palette - Warm Sunset Override */
+  --color-neutral-0: #fffbf7;
+  --color-neutral-10: #fff8f1;
+  --color-neutral-20: #fff3e0;
+  --color-neutral-30: #ffe0b2;
+  --color-neutral-40: #ffcc80;
+  --color-neutral-50: #ffb74d;
+  --color-neutral-60: #ffa726;
+  --color-neutral-70: #ff9800;
+  --color-neutral-80: #f57c00;
+  --color-neutral-90: #ef6c00;
+  --color-neutral-100: #e65100;
+  
+  /* Accent Colors - Warm Professional Orange */
+  --color-accent: #ff9800;
+  --color-accent-hover: #f57c00;
+  --color-accent-active: #ef6c00;
+  --color-accent-light: #fff3e0;
+  
+  /* Primary Colors - Professional Warm */
+  --color-primary: #f57c00;
+  --color-primary-hover: #ef6c00;
+  --color-primary-active: #e65100;
+  
+  /* Background System - Light Warm */
+  --bg-primary: #fffbf7;
+  --bg-secondary: #fff8f1;
+  --bg-surface: #ffffff;
+  --bg-overlay: rgba(0, 0, 0, 0.4);
+  
+  /* Status Colors */
+  --color-success: #4caf50;
+  --color-warning: #ff9800;
+  --color-error: #f44336;
+  --color-info: #2196f3;
+}

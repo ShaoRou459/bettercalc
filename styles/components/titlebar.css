@@ -1,0 +1,146 @@
+/* Custom Title Bar Styles */
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  background: var(--surface-color);
+  border-bottom: 1px solid var(--border-color);
+  -webkit-app-region: drag;
+  user-select: none;
+  position: relative;
+  z-index: 1000;
+}
+
+.title-bar__content {
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  flex: 1;
+}
+
+.title-bar__title {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-color);
+  opacity: 0.8;
+}
+
+.title-bar__controls {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  -webkit-app-region: no-drag;
+}
+
+.title-bar__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  opacity: 0.8;
+}
+
+.title-bar__button:hover {
+  background: var(--hover-color);
+  opacity: 1;
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+}
+
+.title-bar__button:active {
+  background: var(--color-neutral-30);
+}
+
+.title-bar__button--close:hover {
+  background: #e81123;
+  color: white;
+  box-shadow: 0 0 8px rgba(232, 17, 35, 0.4);
+}
+
+.title-bar__button--close:active {
+  background: #c50e1f;
+  color: white;
+}
+
+.title-bar__button svg {
+  pointer-events: none;
+}
+
+/* Maximize button icon changes when maximized */
+.title-bar__button--maximize.maximized svg {
+  transform: scale(0.9);
+}
+
+.title-bar__button--maximize.maximized svg rect {
+  x: 2.5;
+  y: 2.5;
+  width: 7;
+  height: 7;
+}
+
+.title-bar__button--maximize.maximized svg::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  background: var(--surface-color);
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .title-bar {
+  background: var(--surface-color);
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .title-bar__button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .title-bar__button:active {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Light theme adjustments */
+[data-theme="light"] .title-bar__button:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .title-bar__button:active {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* System theme adjustments */
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .title-bar {
+    background: var(--surface-color);
+    border-bottom-color: var(--border-color);
+  }
+
+  [data-theme="system"] .title-bar__button:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  [data-theme="system"] .title-bar__button:active {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] .title-bar__button:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  [data-theme="system"] .title-bar__button:active {
+    background: rgba(0, 0, 0, 0.1);
+  }
+}

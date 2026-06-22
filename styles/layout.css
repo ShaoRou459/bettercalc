@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Layout System
+   ========================================================================== */
+
+.app {
+  display: grid;
+  grid-template-rows: 32px 1fr;
+  grid-template-columns: 1fr var(--sidebar-width);
+  height: 100vh;
+  background: var(--bg-primary);
+  transition: grid-template-columns var(--duration-normal) var(--ease-out);
+}
+
+.title-bar {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.calculator {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.sidebar {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.app--sidebar-hidden {
+  grid-template-columns: 1fr 0;
+}
+
+.calculator {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--color-neutral-40);
+  overflow: hidden;
+}
+
+.sidebar {
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--color-neutral-40);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateX(0);
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.sidebar--hidden {
+  transform: translateX(100%);
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar {
+    position: fixed;
+    top: 32px;
+    right: 0;
+    width: var(--sidebar-width);
+    height: calc(100vh - 32px);
+    z-index: 1000;
+    box-shadow: var(--shadow-xl);
+    transform: translateX(100%);
+    transition: transform var(--duration-normal) var(--ease-out);
+  }
+  
+  .sidebar--visible {
+    transform: translateX(0);
+  }
+  
+  /* Backdrop for floating sidebar */
+  .sidebar--visible::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.2);
+    z-index: -1;
+    backdrop-filter: blur(2px);
+    animation: backdrop-fade-in var(--duration-normal) var(--ease-out);
+  }
+  
+  .sidebar--sliding-out::before {
+    animation: backdrop-fade-out var(--duration-normal) var(--ease-out);
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: 100vw;
+  }
+}
+
+/* Vertical space constraints */
+@media (max-height: 700px) {
+  .app {
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  .calculator {
+    min-height: 0;
+  }
+}
+
+@media (max-height: 600px) {
+  .keypad {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+  
+  .keypad__grid {
+    gap: var(--space-2);
+  }
+  
+  .keypad__memory {
+    gap: var(--space-1);
+  }
+}
+
+@media (max-height: 500px) {
+  .display {
+    padding: var(--space-3);
+  }
+  
+  .keypad {
+    padding: var(--space-2);
+    gap: var(--space-1);
+  }
+  
+  .keypad__grid {
+    gap: var(--space-1);
+  }
+}
+
+/* Very small screens - disable history panel entirely */
+@media (max-height: 600px) and (max-width: 480px) {
+  .sidebar {
+    display: none !important;
+  }
+  
+  .app {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Hide history toggle button on very small screens */
+  [data-action="toggle-history"] {
+    display: none;
+  }
+}

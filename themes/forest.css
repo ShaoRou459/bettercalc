@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Forest Green Theme - Dark Forest Night
+   Deep forest greens with excellent dark mode readability
+   ========================================================================== */
+
+:root {
+  /* Windows 11 Color Palette - Dark Forest Override */
+  --color-neutral-0: #0d1f0d;
+  --color-neutral-10: #1a2e1a;
+  --color-neutral-20: #263d26;
+  --color-neutral-30: #2e4a2e;
+  --color-neutral-40: #3d5a3d;
+  --color-neutral-50: #4d6b4d;
+  --color-neutral-60: #66bb6a;
+  --color-neutral-70: #81c784;
+  --color-neutral-80: #a5d6a7;
+  --color-neutral-90: #c8e6c9;
+  --color-neutral-100: #e8f5e8;
+  
+  /* Accent Colors - Forest Green Accent */
+  --color-accent: #66bb6a;
+  --color-accent-hover: #81c784;
+  --color-accent-active: #4caf50;
+  --color-accent-light: #2e4a2e;
+  
+  /* Primary Colors - Forest Green Primary */
+  --color-primary: #4caf50;
+  --color-primary-hover: #66bb6a;
+  --color-primary-active: #81c784;
+  
+  /* Background System - Dark Forest */
+  --bg-primary: #0d1f0d;
+  --bg-secondary: #1a2e1a;
+  --bg-surface: #263d26;
+  --bg-overlay: rgba(0, 0, 0, 0.6);
+  
+  /* Status Colors */
+  --color-success: #66bb6a;
+  --color-warning: #ffb74d;
+  --color-error: #ef5350;
+  --color-info: #42a5f5;
+}
